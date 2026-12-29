@@ -117,6 +117,12 @@ ul.pubs .pub-links { margin-left: .4rem; }
 .rp .status { font-weight: 400; color: var(--muted); white-space: nowrap; }
 .rp .role { margin: 0 0 .4rem; color: var(--ink-soft); font-style: italic; }
 .rp .overview { margin: 0 0 .4rem; }
+.rp .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: .35rem 0 .45rem; padding: 0; }
+.rp .tags li { font-size: .8rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--accent); background: var(--accent-bg); border: 1px solid var(--rule); border-radius: 3px; padding: .12rem .45rem; line-height: 1.4; }
+.rp .tagline { margin: 0 0 .3rem; font-size: 1.05rem; color: var(--ink); }
+.rp .more { margin-top: .35rem; }
+.rp .more summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.rp .more .overview { margin: .5rem 0 0; }
 .rp-pubs { list-style: none; margin: 0; padding: 0 0 0 .9rem; border-left: 2px solid var(--rule); color: var(--ink-soft); }
 .rp-pubs li { margin-bottom: .3rem; }
 .case-link { margin: 0; }
