@@ -15,7 +15,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg) url(img/topo.svg) center top / 900px 900px;
   color: var(--ink);
   font-family: var(--font);
   font-size: 15px;
