@@ -11,7 +11,7 @@
   --bg:       #ffffff;
   --accent:   #1f6fb2;
   --accent-bg:#eaf3fb;
-  --veil-bg:  rgba(255,255,255,.72);
+  --veil-bg:  rgba(255,255,255,.5);
   --tip-bg:   #111111;
   --tip-fg:   #ffffff;
   --topo:     url(img/topo.svg);
@@ -30,7 +30,7 @@
     --bg:       #11151b;
     --accent:   #7db9ef;
     --accent-bg:#18212d;
-    --veil-bg:  rgba(17,21,27,.74);
+    --veil-bg:  rgba(17,21,27,.5);
     --tip-bg:   #e9ecf0;
     --tip-fg:   #11151b;
     --topo:     url(img/topo-dark.svg);
@@ -45,7 +45,7 @@
   --bg:       #11151b;
   --accent:   #7db9ef;
   --accent-bg:#18212d;
-  --veil-bg:  rgba(17,21,27,.74);
+  --veil-bg:  rgba(17,21,27,.5);
   --tip-bg:   #e9ecf0;
   --tip-fg:   #11151b;
   --topo:     url(img/topo-dark.svg);
@@ -111,7 +111,7 @@ main::before {
   --ext: 190px; --fade: 240px;
   content: ""; position: absolute; inset: 0 calc(-1 * var(--ext)); z-index: -1;
   background: var(--veil-bg);
-  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px);
   --veil: linear-gradient(90deg,
     transparent 0, rgba(0,0,0,.05) calc(var(--fade) * .15), rgba(0,0,0,.18) calc(var(--fade) * .32),
     rgba(0,0,0,.42) calc(var(--fade) * .5), rgba(0,0,0,.7) calc(var(--fade) * .68), rgba(0,0,0,.9) calc(var(--fade) * .85), #000 var(--fade),
