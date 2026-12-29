@@ -119,11 +119,8 @@ ul.pubs .pub-links { margin-left: .4rem; }
 .rp .role { margin: 0 0 .4rem; color: var(--ink-soft); font-style: italic; }
 .rp .overview { margin: 0 0 .4rem; }
 .rp .tags { margin: .15rem 0 .35rem; color: var(--muted); font-size: .9rem; letter-spacing: .01em; }
-.rp .tagline { margin: 0 0 .3rem; font-size: 1.05rem; color: var(--ink); display: flex; align-items: center; gap: .45rem; line-height: 1.35; }
-.go { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.55em; height: 1.55em; flex: 0 0 auto; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); text-decoration: none; font-size: .9em; line-height: 1; transition: background .15s, color .15s; }
-.go:hover, .go:focus-visible { background: var(--accent); color: #fff; }
-.go::after { content: attr(data-tip); position: absolute; left: calc(100% + .5rem); top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--ink); color: #fff; font-size: .82rem; font-weight: 400; padding: .25rem .55rem; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
-.go:hover::after, .go:focus-visible::after { opacity: 1; }
+.rp .tagline { margin: 0 0 .3rem; font-size: 1.05rem; color: var(--ink); }
+.rp .tagline .pub-links { margin-left: .5rem; font-size: .95rem; }
 .tip { position: relative; }
 .tip::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + .4rem); transform: translateX(-50%); white-space: nowrap; background: var(--ink); color: #fff; font-size: .82rem; font-weight: 400; line-height: 1.45; padding: .25rem .55rem; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
 .tip:hover::after, .tip:focus-visible::after { opacity: 1; }
