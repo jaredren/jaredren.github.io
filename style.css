@@ -124,6 +124,9 @@ ul.pubs .pub-links { margin-left: .4rem; }
 .go:hover, .go:focus-visible { background: var(--accent); color: #fff; }
 .go::after { content: attr(data-tip); position: absolute; left: calc(100% + .5rem); top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--ink); color: #fff; font-size: .82rem; font-weight: 400; padding: .25rem .55rem; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
 .go:hover::after, .go:focus-visible::after { opacity: 1; }
+.tip { position: relative; }
+.tip::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + .4rem); transform: translateX(-50%); white-space: nowrap; background: var(--ink); color: #fff; font-size: .82rem; font-weight: 400; line-height: 1.45; padding: .25rem .55rem; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
+.tip:hover::after, .tip:focus-visible::after { opacity: 1; }
 @media (max-width: 540px) { .go::after { left: auto; right: 0; top: calc(100% + .35rem); transform: none; } }
 .rp-pubs { list-style: none; margin: 0; padding: 0 0 0 .9rem; border-left: 2px solid var(--rule); color: var(--ink-soft); }
 .rp-pubs li { margin-bottom: .3rem; }
