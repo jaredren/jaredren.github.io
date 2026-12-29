@@ -46,6 +46,16 @@ a.quiet:hover { text-decoration-style: solid; text-decoration-color: var(--accen
 
 /* ---------- Layout ---------- */
 main { max-width: var(--maxw); margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
+/* Soft veil behind the text column so the background lines do not compete with the words */
+main { position: relative; isolation: isolate; }
+main::before {
+  content: ""; position: absolute; inset: 0 -56px; z-index: -1;
+  background: rgba(255,255,255,.72);
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+}
+@media (max-width: 860px) { main::before { inset: 0; -webkit-mask-image: none; mask-image: none; } }
 section { margin-bottom: 3rem; }
 
 h1 { font-size: 1.9rem; font-weight: 700; line-height: 1.1; margin: 0 0 .3rem; }
