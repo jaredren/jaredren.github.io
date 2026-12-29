@@ -104,7 +104,7 @@ ul.pubs .authors { color: var(--ink-soft); }
 ul.pubs .authors .me { text-decoration: underline; text-underline-offset: 0.15em; }
 ul.pubs .venue { color: var(--ink-soft); }
 ul.pubs .pub-links { margin-left: .4rem; }
-ul.pubs .pub-note { color: var(--muted); font-size: .9rem; }
+.pub-note { color: var(--muted); font-size: .9rem; margin: 1.4rem 0 0; }
 
 /* ---------- Projects page ---------- */
 .page-head { margin-bottom: 2.4rem; }
