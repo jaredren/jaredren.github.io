@@ -110,6 +110,7 @@
   chart.appendChild(axis);
 
   var list = el('ol', 'tl-rows');
+  list.appendChild(el('li', 'tl-cap tl-cap-first', 'Projects'));
   rows.forEach(function (r, k) {
     var span = label(r.start) + ' to ' + (r.ongoing ? 'present' : label(r.end - 1));
     var months = Math.max(1, Math.round(r.end - r.start));
@@ -149,6 +150,17 @@
 
   });
   chart.appendChild(list);
+
+  var legend = el('ul', 'tl-legend');
+  [['tl-k-bar', 'Ongoing project'], ['tl-k-line', 'Publication'], ['tl-k-ring', 'Published or presented']].forEach(function (it) {
+    var item = el('li');
+    var sw = el('span', 'tl-k ' + it[0]);
+    sw.setAttribute('aria-hidden', 'true');
+    item.appendChild(sw);
+    item.appendChild(el('span', null, it[1]));
+    legend.appendChild(item);
+  });
+  chart.appendChild(legend);
   host.hidden = false;
 
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
