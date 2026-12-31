@@ -221,6 +221,14 @@ footer p { margin: 0; }
 }
 
 /* Research timeline */
+.tl-toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: 4px; }
+.tl-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tl-toggle-tag { display: inline-flex; align-items: center; gap: .4rem; padding: .22rem .6rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--accent-bg) 70%, transparent); color: var(--accent); font-size: .72rem; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; transition: background-color .2s ease, border-color .2s ease; }
+.tl-toggle-tag svg { transition: transform .25s ease; }
+.tl-toggle[aria-expanded="true"] .tl-toggle-tag svg { transform: rotate(180deg); }
+.tl-toggle:hover .tl-toggle-tag { background: var(--accent-bg); border-color: var(--accent); }
+.tl[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .tl-toggle-tag svg { transition: none; } }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 ul.pubs li[id] { scroll-margin-top: 5rem; }
 ul.pubs li:target { background: var(--accent-bg); box-shadow: 0 0 0 .55rem var(--accent-bg); border-radius: 3px; }

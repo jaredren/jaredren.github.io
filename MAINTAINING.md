@@ -36,6 +36,7 @@ A publication is drawn under a project when that project's description links to 
 
 ### Things the chart does by itself
 
+- Starts closed. The "Timeline" heading is a button that opens and closes it.
 - Ends ongoing bars at today and draws a "Today" line.
 - Shows at most the most recent eight quarters. Older work fades in from the left edge or drops off.
 - Hides itself if JavaScript is off. The lists above it carry the same information.
