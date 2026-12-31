@@ -225,6 +225,8 @@
         bar.style.left = pct(s0);
         bar.style.width = ((s1 - s0) / n * 100).toFixed(3) + '%';
         track.appendChild(bar);
+        // A project that began before the visible window shows its start under its key.
+        if (g[0] < min && !r.pub) lab.appendChild(el('span', 'tl-since', '\u2039 ' + label(g[0])));
       }
       prevEnd = s1;
     });

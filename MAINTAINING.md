@@ -38,7 +38,7 @@ A publication is drawn under a project when that project's description links to 
 
 - Opens in a short view: projects only, with each linked publication as a labelled ring on its project's bar. "Show full timeline" adds a line for every publication and the "Other publications" group.
 - Ends ongoing bars at today and draws a "Today" line.
-- Shows at most the most recent eight quarters. Older work fades in from the left edge or drops off.
+- Shows at most the most recent eight quarters. Older work fades in from the left edge or drops off. A project that began before the window shows its start month under its key.
 - Hides itself if JavaScript is off. The lists above it carry the same information.
 
 ### Checking
