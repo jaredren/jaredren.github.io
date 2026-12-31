@@ -49,6 +49,7 @@
     var marks = {};
     function addMark(target) {
       if (!target || !target.dataset.date) return;
+      if (target !== li && target.dataset.start) return; // it has its own row
       var at = fromAttr(target.dataset.date);
       var k = target.querySelector('.key');
       if (at == null || !k) return;
@@ -63,11 +64,13 @@
       id: li.id,
       key: keyEl.textContent,
       title: li.dataset.project || titleEl.textContent,
-      role: role, start: start, end: end, ongoing: ongoing, marks: marks
+      role: role, start: start, end: end, ongoing: ongoing, marks: marks,
+      pub: li.id.charAt(0) !== 'o'
     });
   });
   if (!rows.length) return;
-  rows.sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+  // Projects first, then published pieces as thinner lines underneath.
+  rows.sort(function (a, b) { return (a.pub - b.pub) || (a.start - b.start); });
 
   // The axis runs in whole quarters: quarter labels on top, one faint line per month.
   var min = Math.floor(Math.min.apply(null, rows.map(function (r) { return r.start; })) / 3) * 3;
@@ -96,7 +99,7 @@
     var months = Math.max(1, Math.round(r.end - r.start));
     var dur = months + (months === 1 ? ' month' : ' months');
 
-    var li = el('li', 'tl-row' + (r.ongoing ? ' is-ongoing' : ' is-done'));
+    var li = el('li', 'tl-row' + (r.ongoing ? ' is-ongoing' : ' is-done') + (r.pub ? ' is-pub' : '') + (r.pub && k > 0 && !rows[k - 1].pub ? ' tl-gap' : ''));
     li.style.setProperty('--i', k);
     var a = el('a', 'tl-link');
     a.href = '#' + r.id;
@@ -115,7 +118,7 @@
     Object.keys(r.marks).forEach(function (at) {
       var mk = el('span', 'tl-mark');
       mk.style.left = pct(+at + 0.5);
-      mk.appendChild(el('span', 'tl-mark-k', r.marks[at].join(' \u00b7 ')));
+      if (!r.pub) mk.appendChild(el('span', 'tl-mark-k', r.marks[at].join(' \u00b7 ')));
       track.appendChild(mk);
     });
     var pop = el('span', 'tl-pop');
