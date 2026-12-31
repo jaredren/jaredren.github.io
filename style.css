@@ -244,7 +244,7 @@ ul.pubs li:target { background: var(--accent-bg); box-shadow: 0 0 0 .55rem var(-
 .tl-mark-k { position: absolute; bottom: .68rem; left: 50%; transform: translateX(-50%); font-size: .66rem; line-height: 1; color: var(--muted); white-space: nowrap; }
 .tl-cap { margin: .7rem 0 .15rem; padding-top: .45rem; border-top: 1px dashed var(--rule); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .tl-cap-first { margin-top: .5rem; padding-top: 0; border-top: 0; }
-.tl-legend { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; margin: .9rem 0 0; padding: .6rem 0 0; border-top: 1px solid var(--rule); font-size: .78rem; color: var(--muted); }
+.tl-legend { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.4rem; margin: .9rem 0 0; padding: .6rem 0 0; border-top: 1px solid var(--rule); font-size: .78rem; color: var(--muted); }
 .tl-legend li { display: inline-flex; align-items: center; gap: .5rem; }
 .tl-k { position: relative; display: inline-block; width: 1.7rem; flex: none; }
 .tl-k-bar { height: .45rem; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent), var(--accent)); }
