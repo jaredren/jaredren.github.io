@@ -294,6 +294,31 @@ ul.pubs li:target { background: var(--accent-bg); box-shadow: 0 0 0 .55rem var(-
 @media print { .tl.anim .tl-bar { transform: none !important; } .tl.anim .tl-mark, .tl.anim .tl-conn, .tl.anim .tl-now, .tl.anim .tl-bar::after { opacity: 1 !important; } .tl-pop { display: none; } }
 @media (max-width: 560px) { .tl { --keyw: 3rem; } .tl-pop { max-width: 100%; } }
 
+/* Timeline, short and full views. Short is the default: projects only, with each
+   publication as a labelled ring on its project's bar. */
+.is-child .tl-label { align-self: end; position: relative; height: 0; padding: 0; }
+.is-child .tl-key { position: absolute; left: .6rem; bottom: .12rem; transition: opacity .3s ease .15s; }
+.is-child .tl-track { transition: height .5s cubic-bezier(.2, .8, .2, 1); }
+.is-child .tl-bar, .is-child .tl-conn { transition: opacity .3s ease .2s; }
+.is-child .tl-mark { transition: bottom .5s cubic-bezier(.2, .8, .2, 1), transform .5s cubic-bezier(.2, .8, .2, 1); }
+.is-child .tl-mark-k { bottom: .62rem; color: var(--accent); font-size: .68rem; transition: opacity .2s ease; }
+.tl.is-full .is-child .tl-mark-k { opacity: 0; }
+.tl:not(.is-full) .is-child .tl-track { height: 0; }
+.tl:not(.is-full) .is-child .tl-key, .tl:not(.is-full) .is-child .tl-bar, .tl:not(.is-full) .is-child .tl-conn { opacity: 0; transition-delay: 0s; }
+.tl:not(.is-full) .is-child .tl-link { pointer-events: none; }
+.tl:not(.is-full) .is-child .tl-mark { bottom: .325rem; transform: scale(1.3); }
+.tl:not(.is-full) .is-child .tl-mark::before { background: var(--bg); }
+.tl:not(.is-full) .is-child .tl-pop { display: none; }
+.tl:not(.is-full) .tl-only-full { display: none; }
+.tl.is-full .tl-only-full { animation: tl-fade .4s ease both; }
+@keyframes tl-fade { from { opacity: 0; } to { opacity: 1; } }
+.tl:not(.is-full) .tl-row:not(.is-pub) { margin-top: .35rem; }
+.tl-more-wrap { position: relative; z-index: 1; margin: .2rem 0 -1.15rem; text-align: right; }
+.tl-more { padding: .26rem .75rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--accent-bg) 70%, transparent); color: var(--accent); font: inherit; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; transition: background-color .2s ease, border-color .2s ease; }
+.tl-more:hover { background: var(--accent-bg); border-color: var(--accent); }
+.tl-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .is-child .tl-track, .is-child .tl-mark, .is-child .tl-bar, .is-child .tl-conn, .is-child .tl-key { transition: none; } .tl.is-full .tl-only-full { animation: none; } }
+
 /* Custom pointer: a contour ring, filled over links. Mouse and trackpad only. */
 @media (hover: hover) and (pointer: fine) {
   html { cursor: var(--cur), auto; }

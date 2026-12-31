@@ -139,6 +139,20 @@
     return Math.max(r.end, r.dot == null ? r.end : r.dot + 1) > min;
   });
   if (!rows.length) return;
+  // In the short view a publication is a labelled ring on its project's bar.
+  // Publications of one project that share a month share one label.
+  var curProject = null, groups = {};
+  rows.forEach(function (r) {
+    if (!r.pub) { curProject = r; r.kids = []; return; }
+    if (!r.child || !curProject) return;
+    curProject.kids.push(r.key);
+    if (r.dot == null) return;
+    var g = curProject.id + ':' + r.dot;
+    if (groups[g]) { groups[g].ringLabel += ' ' + r.key; r.ringLabel = ''; }
+    else { groups[g] = r; r.ringLabel = r.key; }
+  });
+  var hasPubs = rows.some(function (r) { return r.pub; });
+
   var firstOther = null;
   rows.forEach(function (r) { if (r.pub && !r.child && !firstOther) firstOther = r; });
 
@@ -164,7 +178,7 @@
     });
   }
 
-  if (rows.some(function (r) { return !r.pub; })) list.appendChild(el('li', 'tl-cap tl-cap-first', 'Projects'));
+  if (rows.some(function (r) { return !r.pub; })) list.appendChild(el('li', 'tl-cap tl-cap-first tl-only-full', 'Projects'));
 
   rows.forEach(function (r, k) {
     var span = r.segs.map(function (g, gi) {
@@ -175,9 +189,9 @@
     var dotAt = r.dot == null ? null : r.dot + 0.5;
     var said = r.dot == null ? '' : ', published or presented ' + label(r.dot);
 
-    if (r === firstOther) list.appendChild(el('li', 'tl-cap', 'Other publications'));
+    if (r === firstOther) list.appendChild(el('li', 'tl-cap tl-only-full', 'Other publications'));
 
-    var li = el('li', 'tl-row' + (r.ongoing ? ' is-ongoing' : ' is-done') + (r.pub ? ' is-pub' : '') + (r.child ? ' is-child' : ''));
+    var li = el('li', 'tl-row' + (r.ongoing ? ' is-ongoing' : ' is-done') + (r.pub ? ' is-pub' : '') + (r.child ? ' is-child' : '') + (r.pub && !r.child ? ' is-other tl-only-full' : ''));
     li.style.setProperty('--i', k);
     var a = el('a', 'tl-link');
     a.href = '#' + r.id;
@@ -218,6 +232,7 @@
     if (dotAt != null && dotAt > min) {
       var mk = el('span', 'tl-mark');
       mk.style.left = pct(dotAt);
+      if (r.ringLabel) mk.appendChild(el('span', 'tl-mark-k', r.ringLabel));
       track.appendChild(mk);
     }
 
@@ -225,6 +240,7 @@
     pop.appendChild(el('span', 'tl-pop-t', r.title));
     pop.appendChild(el('span', 'tl-pop-m', (r.role ? r.role + ' \u00b7 ' : '') + span + ' \u00b7 ' + dur));
     if (r.dot != null) pop.appendChild(el('span', 'tl-pop-m', 'Published or presented ' + label(r.dot)));
+    if (r.kids && r.kids.length) pop.appendChild(el('span', 'tl-pop-m', 'Publications: ' + r.kids.join(', ')));
     pop.appendChild(el('span', 'tl-pop-hint', 'Tap again to open the entry'));
     if (frac(from) > 0.5) { pop.style.right = '0'; } else { pop.style.left = pct(from); }
     track.appendChild(pop);
@@ -254,13 +270,40 @@
   list.appendChild(today);
   chart.appendChild(list);
 
+  // Short view by default: projects only. The button opens the full view, where each
+  // publication gets its own line and its ring slides down to the end of that line.
+  function setFull(full) {
+    chart.classList.toggle('is-full', full);
+    Array.prototype.forEach.call(list.querySelectorAll('.is-pub'), function (row) {
+      var link = row.querySelector('.tl-link');
+      if (full) { row.removeAttribute('aria-hidden'); link.removeAttribute('tabindex'); }
+      else { row.setAttribute('aria-hidden', 'true'); link.setAttribute('tabindex', '-1'); }
+    });
+    if (!full) closeAll(null);
+  }
+  setFull(false);
+  if (hasPubs) {
+    var more = el('button', 'tl-more', 'Show full timeline');
+    more.type = 'button';
+    more.setAttribute('aria-pressed', 'false');
+    more.addEventListener('click', function () {
+      var full = !chart.classList.contains('is-full');
+      setFull(full);
+      more.setAttribute('aria-pressed', full ? 'true' : 'false');
+      more.textContent = full ? 'Show projects only' : 'Show full timeline';
+    });
+    var moreWrap = el('p', 'tl-more-wrap');
+    moreWrap.appendChild(more);
+    chart.insertBefore(moreWrap, axis); // above the chart, so it stays put when rows open below it
+  }
+
   document.addEventListener('click', function (e) {
     if (!list.contains(e.target)) closeAll(null);
   });
 
   var legend = el('ul', 'tl-legend');
-  [['tl-k-bar', 'Ongoing project'], ['tl-k-line', 'Work on a publication'], ['tl-k-ring', 'Published or presented']].forEach(function (it) {
-    var item = el('li');
+  [['tl-k-bar', 'Ongoing project'], ['tl-k-line', 'Work on a publication', 'tl-only-full'], ['tl-k-ring', 'Published or presented']].forEach(function (it) {
+    var item = el('li', it[2] || null);
     var sw = el('span', 'tl-k ' + it[0]);
     sw.setAttribute('aria-hidden', 'true');
     item.appendChild(sw);

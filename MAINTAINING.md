@@ -37,6 +37,7 @@ A publication is drawn under a project when that project's description links to 
 ### Things the chart does by itself
 
 - Starts closed. The "Timeline" heading is a button that opens and closes it.
+- Opens in a short view: projects only, with each linked publication as a labelled ring on its project's bar. "Show full timeline" adds a line for every publication and the "Other publications" group.
 - Ends ongoing bars at today and draws a "Today" line.
 - Shows at most the most recent eight quarters. Older work fades in from the left edge or drops off.
 - Hides itself if JavaScript is off. The lists above it carry the same information.
