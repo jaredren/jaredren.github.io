@@ -131,7 +131,13 @@
     track.setAttribute('aria-hidden', 'true');
     var bar = el('span', 'tl-bar');
     bar.style.left = pct(r.start);
-    bar.style.width = ((r.end - r.start) / n * 100).toFixed(3) + '%';
+    // A publication's line stops at its dot instead of running to the end of that month.
+    var barEnd = r.end;
+    if (r.pub) Object.keys(r.marks).forEach(function (at) {
+      var dot = +at + 0.5;
+      if (dot > r.start && dot < barEnd) barEnd = dot;
+    });
+    bar.style.width = ((barEnd - r.start) / n * 100).toFixed(3) + '%';
     track.appendChild(bar);
     Object.keys(r.marks).forEach(function (at) {
       var mk = el('span', 'tl-mark');
