@@ -216,8 +216,8 @@ footer p { margin: 0; }
   .rp.has-thumb { grid-template-columns: 1fr; }
   .rp.has-thumb .thumb { grid-row: auto; width: 100%; margin-bottom: .8rem; }
   .rp.has-thumb .rp-body { grid-column: 1; }
-  .topnav-inner { flex-wrap: wrap; gap: .6rem 1rem; }
-  .nav-links { margin-left: 0; gap: 1rem; }
+  .topnav-inner { flex-direction: column; align-items: center; gap: .55rem; text-align: center; }
+  .nav-links { margin-left: 0; gap: .45rem 1rem; flex-wrap: wrap; justify-content: center; }
 }
 
 /* Research timeline */
