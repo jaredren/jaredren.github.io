@@ -51,7 +51,7 @@ When `style.css` or `timeline.js` changes, bump the `?v=` value where the pages 
 
 ## Page-to-page motion
 
-`pagemove.js` (loaded in the `<head>` of every page) records which way the visitor is moving along the top bar, and `style.css` slides the content that way. The page order lives in one line at the top of `pagemove.js`:
+`pagemove.js` (loaded in the `<head>` of every page) records which way the visitor is moving along the top bar, and `style.css` sweeps a soft diagonal edge across the content that way. The page order lives in one line at the top of `pagemove.js`:
 
     var ORDER = ['index', 'research', 'projects'];
 

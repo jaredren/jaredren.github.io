@@ -330,21 +330,30 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 @media print { .cur { display: none; } }
 
 /* Page-to-page motion (pagemove.js sets data-move on <html>).
-   Moving to a page further right in the top bar slides the content in from the right,
-   and the other way round. The top bar itself stays still. */
+   A soft diagonal edge sweeps across the content in the direction of travel along the
+   top bar: the old page disappears ahead of the edge and the new one appears behind it.
+   The top bar itself stays still. */
+@property --pm { syntax: "<length>"; inherits: false; initial-value: 9999px; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   main { view-transition-name: page; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
-  ::view-transition-old(page), ::view-transition-new(page) { animation-duration: .34s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); animation-fill-mode: both; }
-  html[data-move="right"]::view-transition-old(page) { animation-name: pm-out-left; }
-  html[data-move="right"]::view-transition-new(page) { animation-name: pm-in-right; }
-  html[data-move="left"]::view-transition-old(page) { animation-name: pm-out-right; }
-  html[data-move="left"]::view-transition-new(page) { animation-name: pm-in-left; }
-  html.no-vt[data-move="right"] main { animation: pm-in-right .34s cubic-bezier(.2, .7, .2, 1) both; }
-  html.no-vt[data-move="left"] main { animation: pm-in-left .34s cubic-bezier(.2, .7, .2, 1) both; }
+  ::view-transition-image-pair(page) { isolation: auto; }
+  html[data-move]::view-transition-old(page), html[data-move]::view-transition-new(page) {
+    mix-blend-mode: normal; opacity: 1;
+    animation: pm-sweep .55s cubic-bezier(.45, .05, .25, 1) both;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  /* moving right: the edge travels left to right */
+  html[data-move="right"]::view-transition-new(page) { -webkit-mask-image: linear-gradient(112deg, #000 calc(var(--pm) - 90px), transparent calc(var(--pm) + 90px)); mask-image: linear-gradient(112deg, #000 calc(var(--pm) - 90px), transparent calc(var(--pm) + 90px)); }
+  html[data-move="right"]::view-transition-old(page) { -webkit-mask-image: linear-gradient(112deg, transparent calc(var(--pm) - 90px), #000 calc(var(--pm) + 90px)); mask-image: linear-gradient(112deg, transparent calc(var(--pm) - 90px), #000 calc(var(--pm) + 90px)); }
+  /* moving left: the edge travels right to left */
+  html[data-move="left"]::view-transition-new(page) { -webkit-mask-image: linear-gradient(248deg, #000 calc(var(--pm) - 90px), transparent calc(var(--pm) + 90px)); mask-image: linear-gradient(248deg, #000 calc(var(--pm) - 90px), transparent calc(var(--pm) + 90px)); }
+  html[data-move="left"]::view-transition-old(page) { -webkit-mask-image: linear-gradient(248deg, transparent calc(var(--pm) - 90px), #000 calc(var(--pm) + 90px)); mask-image: linear-gradient(248deg, transparent calc(var(--pm) - 90px), #000 calc(var(--pm) + 90px)); }
+  /* browsers without page transitions: the new page fades in with a small diagonal drift */
+  html.no-vt[data-move="right"] main { animation: pm-in-right .4s cubic-bezier(.2, .7, .2, 1) both; }
+  html.no-vt[data-move="left"] main { animation: pm-in-left .4s cubic-bezier(.2, .7, .2, 1) both; }
 }
-@keyframes pm-out-left { to { transform: translateX(-36px); opacity: 0; } }
-@keyframes pm-in-right { from { transform: translateX(36px); opacity: 0; } }
-@keyframes pm-out-right { to { transform: translateX(36px); opacity: 0; } }
-@keyframes pm-in-left { from { transform: translateX(-36px); opacity: 0; } }
+@keyframes pm-sweep { from { --pm: -100px; } to { --pm: calc(min(100vw, 760px) + 38vh + 90px); } }
+@keyframes pm-in-right { from { transform: translate(18px, 10px); opacity: 0; } }
+@keyframes pm-in-left { from { transform: translate(-18px, 10px); opacity: 0; } }
