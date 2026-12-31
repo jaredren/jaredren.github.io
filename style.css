@@ -328,3 +328,23 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .cur.is-link .cur-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
 .cur.is-down::before { transform: scale(.88); }
 @media print { .cur { display: none; } }
+
+/* Page-to-page motion (pagemove.js sets data-move on <html>).
+   Moving to a page further right in the top bar slides the content in from the right,
+   and the other way round. The top bar itself stays still. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  main { view-transition-name: page; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+  ::view-transition-old(page), ::view-transition-new(page) { animation-duration: .34s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); animation-fill-mode: both; }
+  html[data-move="right"]::view-transition-old(page) { animation-name: pm-out-left; }
+  html[data-move="right"]::view-transition-new(page) { animation-name: pm-in-right; }
+  html[data-move="left"]::view-transition-old(page) { animation-name: pm-out-right; }
+  html[data-move="left"]::view-transition-new(page) { animation-name: pm-in-left; }
+  html.no-vt[data-move="right"] main { animation: pm-in-right .34s cubic-bezier(.2, .7, .2, 1) both; }
+  html.no-vt[data-move="left"] main { animation: pm-in-left .34s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes pm-out-left { to { transform: translateX(-36px); opacity: 0; } }
+@keyframes pm-in-right { from { transform: translateX(36px); opacity: 0; } }
+@keyframes pm-out-right { to { transform: translateX(36px); opacity: 0; } }
+@keyframes pm-in-left { from { transform: translateX(-36px); opacity: 0; } }
