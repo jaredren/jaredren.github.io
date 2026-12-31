@@ -69,24 +69,23 @@
   if (!rows.length) return;
   rows.sort(function (a, b) { return a.start - b.start || a.end - b.end; });
 
-  var min = Math.min.apply(null, rows.map(function (r) { return r.start; }));
-  var max = Math.max(Math.ceil(nowIdx), min + 12);
+  // The axis runs in whole quarters: quarter labels on top, one faint line per month.
+  var min = Math.floor(Math.min.apply(null, rows.map(function (r) { return r.start; })) / 3) * 3;
+  var max = Math.max(Math.ceil(nowIdx / 3) * 3, min + 12);
   var n = max - min;
   function pct(i) { return ((i - min) / n * 100).toFixed(3) + '%'; }
 
   chart.style.setProperty('--n', n);
-  var step = n > 30 ? 6 : n > 18 ? 3 : 1;
+  chart.style.setProperty('--q', n / 3);
+  var step = n > 48 ? 4 : n > 24 ? 2 : 1;
 
   var axis = el('div', 'tl-axis');
   axis.setAttribute('aria-hidden', 'true');
-  for (var i = min; i < max; i++) {
+  for (var i = min, c = 0; i < max; i += 3, c++) {
     var cell = el('span', 'tl-m');
-    var mi = ((i % 12) + 12) % 12;
-    if ((i - min) % step === 0) {
-      cell.appendChild(el('span', 'tl-m1', MON[mi].charAt(0)));
-      cell.appendChild(el('span', 'tl-m2', MON[mi].slice(1)));
-    }
-    if (mi === 0 || i === min) cell.appendChild(el('span', 'tl-y', String(Math.floor(i / 12))));
+    var q = (((i % 12) + 12) % 12) / 3 + 1;
+    if (c % step === 0) cell.appendChild(el('span', 'tl-q', 'Q' + q));
+    if (q === 1 || i === min) cell.appendChild(el('span', 'tl-y', String(Math.floor(i / 12))));
     axis.appendChild(cell);
   }
   chart.appendChild(axis);
