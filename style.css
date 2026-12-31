@@ -15,6 +15,8 @@
   --tip-bg:   #111111;
   --tip-fg:   #ffffff;
   --topo:     url(img/topo.svg);
+  --cur:      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%23ffffff' stroke-width='3.5' opacity='.75'/%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%231f6fb2' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%231f6fb2'/%3E%3C/svg%3E") 14 14;
+  --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%23ffffff' stroke-width='3.5' opacity='.75'/%3E%3Ccircle cx='14' cy='14' r='11' fill='%231f6fb2' fill-opacity='.18' stroke='%231f6fb2' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='4' fill='%231f6fb2'/%3E%3C/svg%3E") 14 14;
   color-scheme: light;
   --font:     'Google Sans', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --maxw:     720px;
@@ -34,6 +36,8 @@
     --tip-bg:   #e9ecf0;
     --tip-fg:   #11151b;
     --topo:     url(img/topo-dark.svg);
+    --cur:      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%2311151b' stroke-width='3.5' opacity='.75'/%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%237db9ef' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%237db9ef'/%3E%3C/svg%3E") 14 14;
+    --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%2311151b' stroke-width='3.5' opacity='.75'/%3E%3Ccircle cx='14' cy='14' r='11' fill='%237db9ef' fill-opacity='.18' stroke='%237db9ef' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='4' fill='%237db9ef'/%3E%3C/svg%3E") 14 14;
     color-scheme: dark;
   }
 }
@@ -49,6 +53,8 @@
   --tip-bg:   #e9ecf0;
   --tip-fg:   #11151b;
   --topo:     url(img/topo-dark.svg);
+  --cur:      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%2311151b' stroke-width='3.5' opacity='.75'/%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%237db9ef' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%237db9ef'/%3E%3C/svg%3E") 14 14;
+  --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%2311151b' stroke-width='3.5' opacity='.75'/%3E%3Ccircle cx='14' cy='14' r='11' fill='%237db9ef' fill-opacity='.18' stroke='%237db9ef' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='4' fill='%237db9ef'/%3E%3C/svg%3E") 14 14;
   color-scheme: dark;
 }
 
@@ -211,4 +217,10 @@ footer p { margin: 0; }
   .rp.has-thumb .rp-body { grid-column: 1; }
   .topnav-inner { flex-wrap: wrap; gap: .6rem 1rem; }
   .nav-links { margin-left: 0; gap: 1rem; }
+}
+
+/* Custom pointer: a contour ring, filled over links. Mouse and trackpad only. */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: var(--cur), auto; }
+  a, button, .theme-toggle, summary, label, [role="button"] { cursor: var(--cur-link), pointer; }
 }
