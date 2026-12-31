@@ -220,6 +220,46 @@ footer p { margin: 0; }
   .nav-links { margin-left: 0; gap: 1rem; }
 }
 
+/* Research timeline */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+ul.pubs li[id] { scroll-margin-top: 5rem; }
+ul.pubs li:target { background: var(--accent-bg); box-shadow: 0 0 0 .55rem var(--accent-bg); border-radius: 3px; }
+.tl { --n: 12; padding-right: .7rem; }
+.tl-axis { display: grid; grid-template-columns: repeat(var(--n), 1fr); font-size: .76rem; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: .35rem; margin-bottom: .5rem; }
+.tl-m { position: relative; padding-left: .3rem; white-space: nowrap; }
+.tl-y { position: absolute; left: .3rem; bottom: 1.25rem; font-weight: 700; color: var(--ink-soft); }
+.tl-axis { margin-top: 1.5rem; }
+.tl-rows { list-style: none; margin: 0; padding: 0; }
+.tl-row { transition: opacity .2s ease; }
+.tl-link { display: block; padding: .4rem 0 .15rem; color: inherit; text-decoration: none; border-radius: 4px; }
+.tl-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tl-label { display: block; font-size: .88rem; line-height: 1.3; color: var(--ink-soft); }
+.tl-key { color: var(--muted); margin-right: .45rem; }
+.tl-title { transition: color .2s ease; }
+.tl-track { position: relative; display: block; height: 1.9rem; background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px); background-size: calc(100% / var(--n)) 100%; border-right: 1px solid var(--rule); }
+.tl-bar { position: absolute; bottom: .4rem; height: .5rem; min-width: .5rem; border-radius: 999px; background: color-mix(in srgb, var(--ink-soft) 42%, transparent); transform-origin: left center; transition: filter .2s ease, height .2s ease, bottom .2s ease; }
+.is-ongoing .tl-bar { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent), var(--accent)); }
+.is-ongoing .tl-bar::after { content: ""; position: absolute; right: -.1rem; top: 50%; width: .5rem; height: .5rem; margin-top: -.25rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); animation: tl-pulse 2.6s ease-out infinite; }
+@keyframes tl-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 .55rem transparent; } }
+.tl-mark { position: absolute; bottom: .4rem; width: .5rem; height: .5rem; margin-left: -.25rem; }
+.tl-mark::before { content: ""; position: absolute; inset: -.12rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.tl-mark-k { position: absolute; bottom: .85rem; left: 50%; transform: translateX(-50%); font-size: .7rem; line-height: 1; color: var(--muted); white-space: nowrap; }
+.tl-info { margin: .8rem 0 0; min-height: 3em; font-size: .88rem; color: var(--muted); transition: color .2s ease; }
+.tl-info.on { color: var(--ink); }
+@media (hover: hover) {
+  .tl-rows:hover .tl-row:not(:hover) { opacity: .4; }
+  .tl-link:hover .tl-title { color: var(--ink); }
+  .tl-link:hover .tl-bar { height: .65rem; bottom: .325rem; filter: saturate(1.15); }
+}
+.tl-link:focus-visible .tl-title { color: var(--ink); }
+.tl.anim .tl-bar { transform: scaleX(0); }
+.tl.anim .tl-mark, .tl.anim .tl-bar::after { opacity: 0; }
+.tl.anim.in .tl-bar { transform: none; transition: transform .9s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 90ms), filter .2s ease, height .2s ease, bottom .2s ease; }
+.tl.anim.in .tl-mark, .tl.anim.in .tl-bar::after { opacity: 1; transition: opacity .4s ease calc(var(--i) * 90ms + .7s); }
+@media (prefers-reduced-motion: reduce) { .is-ongoing .tl-bar::after { animation: none; } }
+@media (max-width: 560px) { .tl-m2 { display: none; } .tl-m { padding-left: .15rem; } .tl-y { left: .15rem; } }
+@media (hover: none) { .tl-info { display: none; } }
+
 /* Custom pointer: a contour ring, filled over links. Mouse and trackpad only. */
 @media (hover: hover) and (pointer: fine) {
   html { cursor: var(--cur), auto; }
