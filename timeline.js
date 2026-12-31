@@ -55,9 +55,12 @@
       if (at == null || !k) return;
       (marks[at] = marks[at] || []).push(k.textContent.replace(/[\[\]]/g, ''));
     }
+    var cites = [];
     addMark(li);
     Array.prototype.forEach.call(li.querySelectorAll('a[href^="#"]'), function (a) {
-      addMark(document.getElementById(a.getAttribute('href').slice(1)));
+      var tid = a.getAttribute('href').slice(1);
+      cites.push(tid);
+      addMark(document.getElementById(tid));
     });
 
     rows.push({
@@ -65,12 +68,25 @@
       key: keyEl.textContent,
       title: li.dataset.project || titleEl.textContent,
       role: role, start: start, end: end, ongoing: ongoing, marks: marks,
-      pub: li.id.charAt(0) !== 'o'
+      pub: li.id.charAt(0) !== 'o', cites: cites
     });
   });
   if (!rows.length) return;
-  // Projects first, then published pieces as thinner lines underneath.
-  rows.sort(function (a, b) { return (a.pub - b.pub) || (a.start - b.start); });
+  // Each ongoing project, then the publications it cites as thinner lines under it.
+  // Publications that belong to no ongoing project go in their own group at the end.
+  rows.sort(function (a, b) { return a.start - b.start; });
+  var byId = {}, used = {}, ordered = [];
+  rows.forEach(function (r) { byId[r.id] = r; });
+  rows.filter(function (r) { return !r.pub; }).forEach(function (o) {
+    ordered.push(o);
+    o.cites.forEach(function (id) {
+      var c = byId[id];
+      if (c && c.pub && !used[id]) { used[id] = true; c.child = true; ordered.push(c); }
+    });
+  });
+  var rest = rows.filter(function (r) { return r.pub && !used[r.id]; });
+  if (rest.length) rest[0].firstOther = true;
+  rows = ordered.concat(rest);
 
   // The axis runs in whole quarters: quarter labels on top, one faint line per month.
   var min = Math.floor(Math.min.apply(null, rows.map(function (r) { return r.start; })) / 3) * 3;
@@ -99,7 +115,8 @@
     var months = Math.max(1, Math.round(r.end - r.start));
     var dur = months + (months === 1 ? ' month' : ' months');
 
-    var li = el('li', 'tl-row' + (r.ongoing ? ' is-ongoing' : ' is-done') + (r.pub ? ' is-pub' : '') + (r.pub && k > 0 && !rows[k - 1].pub ? ' tl-gap' : ''));
+    if (r.firstOther) list.appendChild(el('li', 'tl-cap', 'Other publications'));
+    var li = el('li', 'tl-row' + (r.ongoing ? ' is-ongoing' : ' is-done') + (r.pub ? ' is-pub' : '') + (r.child ? ' is-child' : ''));
     li.style.setProperty('--i', k);
     var a = el('a', 'tl-link');
     a.href = '#' + r.id;
