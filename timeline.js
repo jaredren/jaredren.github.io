@@ -294,9 +294,14 @@
       more.setAttribute('aria-pressed', full ? 'true' : 'false');
       more.textContent = full ? 'Show projects only' : 'Show full timeline';
     });
-    var moreWrap = el('p', 'tl-more-wrap');
-    moreWrap.appendChild(more);
-    chart.insertBefore(moreWrap, axis); // above the chart, so it stays put when rows open below it
+    // The button sits in the heading row, so it stays put when rows open below it.
+    var head = host.querySelector('.tl-head');
+    if (head) { head.appendChild(more); }
+    else {
+      var moreWrap = el('p', 'tl-more-wrap');
+      moreWrap.appendChild(more);
+      chart.insertBefore(moreWrap, axis);
+    }
   }
 
   document.addEventListener('click', function (e) {

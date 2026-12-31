@@ -307,6 +307,9 @@ ul.pubs li:target { background: var(--accent-bg); box-shadow: 0 0 0 .55rem var(-
 @keyframes tl-fade { from { opacity: 0; } to { opacity: 1; } }
 .tl:not(.is-full) .tl-row:not(.is-pub) { margin-top: .35rem; }
 .tl-more-wrap { margin: .2rem 0 -.35rem; text-align: right; }
+.tl-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; padding-bottom: .3rem; border-bottom: 1px solid var(--rule); }
+.tl-head h2 { margin: 0; padding: 0; border: 0; }
+.tl-head .tl-more { flex: none; white-space: nowrap; }
 .tl-more { padding: .26rem .75rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--accent-bg) 70%, transparent); color: var(--accent); font: inherit; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; transition: background-color .2s ease, border-color .2s ease; }
 .tl-more:hover { background: var(--accent-bg); border-color: var(--accent); }
 .tl-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
