@@ -91,11 +91,6 @@
   }
   chart.appendChild(axis);
 
-  var info = el('p', 'tl-info');
-  info.setAttribute('aria-hidden', 'true');
-  var HINT = 'Hover a project to see its span. Select one to jump to its entry.';
-  info.textContent = HINT;
-
   var list = el('ol', 'tl-rows');
   rows.forEach(function (r, k) {
     var span = label(r.start) + ' to ' + (r.ongoing ? 'present' : label(r.end - 1));
@@ -109,8 +104,7 @@
 
     var lab = el('span', 'tl-label');
     lab.appendChild(el('span', 'tl-key', r.key));
-    lab.appendChild(el('span', 'tl-title', r.title));
-    lab.appendChild(el('span', 'sr-only', ', ' + span + ', ' + dur + (r.ongoing ? ', ongoing' : ', completed')));
+    lab.appendChild(el('span', 'sr-only', ' ' + r.title + ', ' + span + ', ' + dur + (r.ongoing ? ', ongoing' : ', completed')));
     a.appendChild(lab);
 
     var track = el('span', 'tl-track');
@@ -125,20 +119,17 @@
       mk.appendChild(el('span', 'tl-mark-k', r.marks[at].join(' \u00b7 ')));
       track.appendChild(mk);
     });
+    var pop = el('span', 'tl-pop');
+    pop.appendChild(el('span', 'tl-pop-t', r.title));
+    pop.appendChild(el('span', 'tl-pop-m', (r.role ? r.role + ' \u00b7 ' : '') + span + ' \u00b7 ' + dur));
+    if ((r.start - min) / n > 0.5) { pop.style.right = '0'; } else { pop.style.left = pct(r.start); }
+    track.appendChild(pop);
     a.appendChild(track);
     li.appendChild(a);
     list.appendChild(li);
 
-    var text = r.title + ' \u00b7 ' + (r.role ? r.role + ' \u00b7 ' : '') + span + ' \u00b7 ' + dur;
-    function show() { info.textContent = text; info.classList.add('on'); }
-    function hide() { info.textContent = HINT; info.classList.remove('on'); }
-    a.addEventListener('mouseenter', show);
-    a.addEventListener('focus', show);
-    a.addEventListener('mouseleave', hide);
-    a.addEventListener('blur', hide);
   });
   chart.appendChild(list);
-  chart.appendChild(info);
   host.hidden = false;
 
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
