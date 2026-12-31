@@ -313,21 +313,6 @@
   chart.appendChild(legend);
   host.hidden = false;
 
-  // The chart starts closed. The heading is a button that opens and closes it.
-  var toggle = host.querySelector('.tl-toggle');
-  if (toggle) {
-    var word = toggle.querySelector('.tl-toggle-w');
-    toggle.addEventListener('click', function () {
-      var open = chart.hidden;
-      chart.hidden = !open;
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (word) word.textContent = open ? 'Press to hide' : 'Press to show';
-      if (!open) closeAll(null);
-    });
-  } else {
-    chart.hidden = false;
-  }
-
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!calm && 'IntersectionObserver' in window) {
     chart.classList.add('anim');
