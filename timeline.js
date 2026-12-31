@@ -5,6 +5,7 @@
    - Ongoing projects: the visible line "Mon YYYY to present" (or "Mon YYYY to Mon YYYY").
    - Publications: data-start / data-end (the period of work) and data-date (month published
      or presented) on the publication's <li>, all written as YYYY-MM.
+     data-also adds later stretches of work, e.g. data-also="2026-08/2026-09".
    Grouping
    - A publication is drawn under an ongoing project when that project's text links to it.
    - Publications no project links to go in "Other publications". */
@@ -43,6 +44,7 @@
     var key = keyEl.textContent;
     var isProject = li.id.charAt(0) === 'o';
     var start = null, end = null, ongoing = false, role = '';
+    var extra = [];
 
     if (isProject) {
       var roleLine = li.querySelector('.authors');
@@ -67,6 +69,14 @@
       }
       end += 1;
       role = li.dataset.role || '';
+      // Optional later stretches of work: data-also="2026-08/2026-09, 2027-01/2027-02"
+      (li.dataset.also || '').split(',').forEach(function (part) {
+        if (!part.trim()) return;
+        var p = part.trim().split('/');
+        var s2 = fromAttr(p[0]), e2 = fromAttr(p[1] || p[0]);
+        if (s2 == null || e2 == null || e2 < s2) { problems.push(key + ' has a data-also that is not YYYY-MM/YYYY-MM'); return; }
+        extra.push([s2, e2 + 1]);
+      });
       if (li.dataset.date && fromAttr(li.dataset.date) == null) problems.push(key + ' has a data-date that is not YYYY-MM');
     }
     if (end <= start) { problems.push(key + ' ends before it starts'); return; }
@@ -76,7 +86,12 @@
       cites.push(a.getAttribute('href').slice(1));
     });
 
+    var segs = [[start, end]].concat(extra).sort(function (x, y) { return x[0] - y[0]; });
+    start = segs[0][0];
+    end = Math.max.apply(null, segs.map(function (g) { return g[1]; }));
+
     rows.push({
+      segs: segs,
       id: li.id, key: key,
       title: li.dataset.project || titleEl.textContent,
       role: role, start: start, end: end, ongoing: ongoing,
@@ -152,8 +167,10 @@
   if (rows.some(function (r) { return !r.pub; })) list.appendChild(el('li', 'tl-cap tl-cap-first', 'Projects'));
 
   rows.forEach(function (r, k) {
-    var span = label(r.start) + ' to ' + (r.ongoing ? 'present' : label(r.end - 1));
-    var months = Math.max(1, Math.round(r.end - r.start));
+    var span = r.segs.map(function (g, gi) {
+      return label(g[0]) + ' to ' + (r.ongoing && gi === r.segs.length - 1 ? 'present' : label(g[1] - 1));
+    }).join(' and ');
+    var months = Math.max(1, Math.round(r.segs.reduce(function (t, g) { return t + (g[1] - g[0]); }, 0)));
     var dur = months + (months === 1 ? ' month' : ' months');
     var dotAt = r.dot == null ? null : r.dot + 0.5;
     var said = r.dot == null ? '' : ', published or presented ' + label(r.dot);
@@ -173,24 +190,31 @@
     var track = el('span', 'tl-track');
     track.setAttribute('aria-hidden', 'true');
 
-    // The line stops at its dot when the dot falls inside the period of work.
+    // One line per stretch of work. A line stops at the dot when the dot falls inside it.
+    // Dotted connectors bridge the gaps between stretches and from the last one to the dot.
     var from = Math.max(r.start, min);
-    var to = r.end;
-    if (dotAt != null && dotAt > r.start && dotAt < to) to = dotAt;
-    if (to > from) {
-      var bar = el('span', 'tl-bar' + (r.start < min ? ' is-clipped' : ''));
-      bar.style.left = pct(from);
-      bar.style.width = ((to - from) / n * 100).toFixed(3) + '%';
-      track.appendChild(bar);
-    }
-    // A dotted connector when the work ended before it was published.
-    if (dotAt != null && dotAt > to && dotAt > min) {
+    var prevEnd = null;
+    function connect(x0, x1) {
+      x0 = Math.max(x0, min);
+      if (x1 <= x0) return;
       var conn = el('span', 'tl-conn');
-      var cFrom = Math.max(to, min);
-      conn.style.left = pct(cFrom);
-      conn.style.width = ((dotAt - cFrom) / n * 100).toFixed(3) + '%';
+      conn.style.left = pct(x0);
+      conn.style.width = ((x1 - x0) / n * 100).toFixed(3) + '%';
       track.appendChild(conn);
     }
+    r.segs.forEach(function (g) {
+      var s0 = Math.max(g[0], min), s1 = g[1];
+      if (dotAt != null && dotAt > g[0] && dotAt < s1) s1 = dotAt;
+      if (prevEnd != null) connect(prevEnd, g[0]);
+      if (s1 > s0) {
+        var bar = el('span', 'tl-bar' + (g[0] < min ? ' is-clipped' : ''));
+        bar.style.left = pct(s0);
+        bar.style.width = ((s1 - s0) / n * 100).toFixed(3) + '%';
+        track.appendChild(bar);
+      }
+      prevEnd = s1;
+    });
+    if (dotAt != null && dotAt > prevEnd) connect(prevEnd, dotAt);
     if (dotAt != null && dotAt > min) {
       var mk = el('span', 'tl-mark');
       mk.style.left = pct(dotAt);

@@ -24,7 +24,9 @@ Add three attributes to the publication's `<li>`, each written as `YYYY-MM`:
 - `data-start` and `data-end`: the months the work on it began and ended
 - `data-date`: the month it was published or presented (draws the ring)
 
-Optional: `data-role` (shown in the hover card) and `data-project` (a shorter title for the hover card).
+Optional: `data-also` for later stretches of work on the same piece, written as `YYYY-MM/YYYY-MM` and separated by commas (for example `data-also="2026-08/2026-09"`). Each stretch is drawn as its own line, joined by dotted connectors.
+
+Also optional: `data-role` (shown in the hover card) and `data-project` (a shorter title for the hover card).
 
 A publication without `data-start` and `data-end` is left off the chart.
 
