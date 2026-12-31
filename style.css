@@ -228,7 +228,14 @@ ul.pubs li:target { background: var(--accent-bg); box-shadow: 0 0 0 .55rem var(-
 .tl-axis { display: grid; grid-template-columns: repeat(var(--q), 1fr); margin: 1.5rem 0 .3rem var(--keyw); font-size: .76rem; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
 .tl-m { position: relative; padding-left: .3rem; white-space: nowrap; }
 .tl-y { position: absolute; left: .3rem; bottom: 1.25rem; font-weight: 700; color: var(--ink-soft); }
-.tl-rows { list-style: none; margin: 0; padding: 0; }
+.tl-rows { position: relative; list-style: none; margin: 0 0 1.35rem; padding: 0; }
+.tl-now { position: absolute; top: 0; bottom: 0; left: calc(var(--keyw) + (100% - var(--keyw)) * var(--f)); width: 0; border-left: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); pointer-events: none; }
+.tl-now-k { position: absolute; top: 100%; left: 0; margin-top: .25rem; transform: translateX(-50%); font-size: .68rem; line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.tl-now.at-end .tl-now-k { transform: translateX(-100%); }
+.tl-now.at-start .tl-now-k { transform: none; }
+.tl-conn { position: absolute; bottom: .42rem; height: 0; border-top: 2px dotted color-mix(in srgb, var(--ink-soft) 48%, transparent); }
+.tl-bar.is-clipped { border-top-left-radius: 0; border-bottom-left-radius: 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 1.4rem); mask-image: linear-gradient(to right, transparent, #000 1.4rem); }
+.tl-warn { margin: 1rem 0 0; padding: .5rem .7rem; border-left: 3px solid var(--accent); background: var(--accent-bg); font-size: .82rem; color: var(--ink); }
 .tl-row { transition: opacity .2s ease; }
 .tl-link { display: grid; grid-template-columns: var(--keyw) 1fr; align-items: end; color: inherit; text-decoration: none; border-radius: 4px; }
 .tl-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -237,7 +244,8 @@ ul.pubs li:target { background: var(--accent-bg); box-shadow: 0 0 0 .55rem var(-
 .tl-track { position: relative; display: block; height: 1.7rem; background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px), linear-gradient(to right, color-mix(in srgb, var(--rule) 45%, transparent) 1px, transparent 1px); background-size: calc(100% / var(--q)) 100%, calc(100% / var(--n)) 100%; border-right: 1px solid var(--rule); }
 .tl-bar { position: absolute; bottom: .3rem; height: .45rem; min-width: .45rem; border-radius: 999px; background: color-mix(in srgb, var(--ink-soft) 42%, transparent); transform-origin: left center; transition: filter .2s ease, height .2s ease, bottom .2s ease; }
 .is-ongoing .tl-bar { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent), var(--accent)); }
-.is-ongoing .tl-bar::after { content: ""; position: absolute; right: -.1rem; top: 50%; width: .45rem; height: .45rem; margin-top: -.225rem; border-radius: 50%; background: var(--accent); animation: tl-pulse 2.6s ease-out infinite; }
+.is-ongoing .tl-bar::after { content: ""; position: absolute; right: -.1rem; top: 50%; width: .45rem; height: .45rem; margin-top: -.225rem; border-radius: 50%; background: var(--accent); }
+.tl-link:hover .tl-bar::after, .tl-link:focus-visible .tl-bar::after, .tl-link.is-open .tl-bar::after { animation: tl-pulse 2.2s ease-out infinite; }
 @keyframes tl-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 .5rem transparent; } }
 .tl-mark { position: absolute; bottom: .3rem; width: .45rem; height: .45rem; margin-left: -.225rem; }
 .tl-mark::before { content: ""; position: absolute; inset: -.12rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
@@ -261,7 +269,9 @@ ul.pubs li:target { background: var(--accent-bg); box-shadow: 0 0 0 .55rem var(-
 .tl-pop { position: absolute; bottom: calc(100% - .15rem); z-index: 5; max-width: min(24rem, 100%); padding: .4rem .6rem; border-radius: 6px; background: var(--tip-bg); color: var(--tip-fg); font-size: .8rem; line-height: 1.35; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); opacity: 0; visibility: hidden; transform: translateY(3px); transition: opacity .15s ease, transform .15s ease, visibility .15s; pointer-events: none; }
 .tl-pop-t { display: block; font-weight: 700; }
 .tl-pop-m { display: block; opacity: .8; }
-.tl-link:hover .tl-pop, .tl-link:focus-visible .tl-pop { opacity: 1; visibility: visible; transform: none; }
+.tl-link:hover .tl-pop, .tl-link:focus-visible .tl-pop, .tl-link.is-open .tl-pop { opacity: 1; visibility: visible; transform: none; }
+.tl-pop-hint { display: none; margin-top: .25rem; opacity: .75; }
+@media (hover: none) { .tl-pop-hint { display: block; } }
 .tl-link:hover .tl-key, .tl-link:focus-visible .tl-key { color: var(--ink); }
 @media (hover: hover) {
   .tl-rows:hover .tl-row:not(:hover) { opacity: .4; }
@@ -269,10 +279,11 @@ ul.pubs li:target { background: var(--accent-bg); box-shadow: 0 0 0 .55rem var(-
   .is-pub .tl-link:hover .tl-bar { height: .3rem; bottom: .29rem; }
 }
 .tl.anim .tl-bar { transform: scaleX(0); }
-.tl.anim .tl-mark, .tl.anim .tl-bar::after { opacity: 0; }
+.tl.anim .tl-mark, .tl.anim .tl-conn, .tl.anim .tl-now, .tl.anim .tl-bar::after { opacity: 0; }
 .tl.anim.in .tl-bar { transform: none; transition: transform .9s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 90ms), filter .2s ease, height .2s ease, bottom .2s ease; }
-.tl.anim.in .tl-mark, .tl.anim.in .tl-bar::after { opacity: 1; transition: opacity .4s ease calc(var(--i) * 90ms + .7s); }
-@media (prefers-reduced-motion: reduce) { .is-ongoing .tl-bar::after { animation: none; } }
+.tl.anim.in .tl-mark, .tl.anim.in .tl-conn, .tl.anim.in .tl-now, .tl.anim.in .tl-bar::after { opacity: 1; transition: opacity .4s ease calc(var(--i) * 90ms + .7s); }
+@media (prefers-reduced-motion: reduce) { .tl-link .tl-bar::after { animation: none !important; } }
+@media print { .tl.anim .tl-bar { transform: none !important; } .tl.anim .tl-mark, .tl.anim .tl-conn, .tl.anim .tl-now, .tl.anim .tl-bar::after { opacity: 1 !important; } .tl-pop { display: none; } }
 @media (max-width: 560px) { .tl { --keyw: 3rem; } .tl-pop { max-width: 100%; } }
 
 /* Custom pointer: a contour ring, filled over links. Mouse and trackpad only. */
