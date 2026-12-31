@@ -318,7 +318,13 @@
     chart.classList.add('anim');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { chart.classList.add('in'); io.disconnect(); }
+        if (e.isIntersecting) {
+          chart.classList.add('in');
+          io.disconnect();
+          // Once the bars have drawn in, drop the entrance timing so it cannot
+          // delay the lines when the full view opens.
+          setTimeout(function () { chart.classList.remove('anim', 'in'); }, 2400);
+        }
       });
     }, { threshold: 0.25 });
     io.observe(chart);
