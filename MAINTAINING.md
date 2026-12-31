@@ -48,11 +48,3 @@ Entries the chart cannot place are named in the browser console, and shown under
 ## Cache
 
 When `style.css` or `timeline.js` changes, bump the `?v=` value where the pages load them so returning visitors get the new file.
-
-## Page-to-page motion
-
-`pagemove.js` (loaded in the `<head>` of every page) records which way the visitor is moving along the top bar, and `style.css` slides the content that way. The page order lives in one line at the top of `pagemove.js`:
-
-    var ORDER = ['index', 'research', 'projects'];
-
-When a page is added to the top bar, add its file name there in the same left-to-right position.
