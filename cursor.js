@@ -10,7 +10,7 @@
 
   var MAX = 3.2;        // furthest the dot may sit from the centre, in px
   var MAX_LINK = 4.2;   // same, for the larger ring shown over links
-  var EASE = 0.16;      // how quickly the dot catches up, per frame
+  var EASE = 0.07;      // how quickly the dot catches up, per frame (lower is lazier)
   var LINKS = 'a, button, summary, label, [role="button"]';
 
   var root = document.documentElement;
